@@ -109,6 +109,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--accent);
   font-weight: 600;
 }
+.nav-talk { display: none; }
 
 .menu-toggle {
   display: flex;
@@ -153,46 +154,76 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .eyebrow-line { width: 2.5rem; height: 1px; background: var(--border); }
 
+/* Layered hero: giant name behind, photo card overlapping it in front,
+   with sticker badges — the joshuas.world-style look. */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
 .hero-name {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3.4rem, 19vw, 6rem);
   line-height: 0.95;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  margin: 0 0 1.5rem;
+  margin: 0;
 }
 .hero-name-line { display: block; }
 .hero-dot { color: var(--accent); }
 
 .hero-photo {
   position: relative;
-  width: min(320px, 84vw);
-  margin: 0 0 1.75rem;
+  z-index: 2;
+  width: min(300px, 78vw);
+  margin: -2.25rem 0 1.75rem;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  animation: floaty 7s ease-in-out infinite;
+  transform: rotate(2.5deg);
+  transition: transform 0.3s ease;
 }
-.hero-photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: top center; }
+.hero-photo:hover { transform: rotate(0deg) scale(1.02); }
+.hero-photo img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 20px;
+  display: block;
+}
 .hero-badge {
   position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
   margin: 0;
-  background: rgba(12, 10, 9, 0.85);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0.35rem 0.7rem;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
   border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
 }
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.hero-badge-top {
+  top: 1.1rem;
+  right: -0.9rem;
+  background: #f5c518;
+  color: #141110;
+  transform: rotate(4deg);
+}
+.hero-badge-bottom {
+  bottom: 1.4rem;
+  left: -0.9rem;
+  background: #f5f1ec;
+  color: #141110;
+  transform: rotate(-3deg);
 }
 
 .hero-tagline {
@@ -518,8 +549,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
   .site-nav a { padding: 0; border-bottom: 0; }
   .hero { padding: 4rem 0 4.5rem; }
+  .hero-stage { min-height: 35rem; justify-content: center; }
   .hero-name { font-size: clamp(5rem, 11vw, 8.5rem); }
-  .hero-photo { width: 380px; }
+  .hero-photo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 340px;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(3deg);
+  }
+  .hero-photo:hover { transform: translate(-50%, -50%) rotate(0deg) scale(1.02); }
+  .nav-talk { display: inline-block; padding: 0.55rem 1.15rem; }
   .section { padding: 6rem 0; }
   .about-grid { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
   .about-tags { grid-column: 1 / -1; }
