@@ -453,7 +453,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: transform 0.5s ease, -webkit-text-stroke-color 0.5s ease;
   pointer-events: none;
 }
-.edu-card-ugv::before { content: "UGV"; }
+.edu-card-ugv::before { content: "BSc"; }
 .edu-card-babuganj::before { content: "HSC"; }
 .edu-card-ugv:hover::before, .edu-card-babuganj:hover::before {
   transform: translateY(6px) scale(1.04);
