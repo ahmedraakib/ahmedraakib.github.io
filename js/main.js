@@ -81,7 +81,7 @@
   var finePointer = window.matchMedia("(pointer: fine)").matches;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (finePointer && !reducedMotion) {
-    var stage = document.querySelector(".hero-stage");
+    var stage = document.querySelector(".hero");
     var photo = document.querySelector(".hero-photo");
     var heroName = document.querySelector(".hero-name");
     if (stage && photo) {
@@ -92,13 +92,17 @@
         photo.style.setProperty("--ry", (x * 22).toFixed(2) + "deg");
         photo.style.setProperty("--rx", (-y * 16).toFixed(2) + "deg");
         if (heroName) {
-          heroName.style.transform = "translate(" + (-x * 26).toFixed(1) + "px," + (-y * 14).toFixed(1) + "px)";
+          // Move each line, not the h1: transforming the h1 would trap the
+          // RAKIB. line behind the photo and lose the layered look.
+          heroName.querySelectorAll(".hero-name-line").forEach(function (line) {
+            line.style.transform = "translate(" + (-x * 26).toFixed(1) + "px," + (-y * 14).toFixed(1) + "px)";
+          });
         }
       });
       stage.addEventListener("mouseleave", function () {
         photo.style.setProperty("--ry", "0deg");
         photo.style.setProperty("--rx", "0deg");
-        if (heroName) heroName.style.transform = "";
+        if (heroName) heroName.querySelectorAll(".hero-name-line").forEach(function (line) { line.style.transform = ""; });
       });
     }
     document.querySelectorAll(".edu-card, .skill-card, .project-card").forEach(function (card) {
@@ -113,9 +117,19 @@
     });
   }
   // Colourway switch: recolour the whole site accent, like switching the shoe
+  try {
+    var savedAccent = localStorage.getItem("accent");
+    if (savedAccent) {
+      document.documentElement.style.setProperty("--accent", savedAccent);
+      document.querySelectorAll(".theme-dot").forEach(function (d) {
+        d.classList.toggle("active", d.getAttribute("data-accent") === savedAccent);
+      });
+    }
+  } catch (e) {}
   document.querySelectorAll(".theme-dot").forEach(function (dot) {
     dot.addEventListener("click", function () {
       document.documentElement.style.setProperty("--accent", dot.getAttribute("data-accent"));
+      try { localStorage.setItem("accent", dot.getAttribute("data-accent")); } catch (e) {}
       document.querySelectorAll(".theme-dot").forEach(function (d) { d.classList.remove("active"); });
       dot.classList.add("active");
     });
