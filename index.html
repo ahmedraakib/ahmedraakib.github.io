@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -48,6 +48,7 @@
       <div class="container hero-inner">
         <p class="hero-eyebrow"><span class="eyebrow-line"></span>Welcome to my world<span class="eyebrow-line"></span></p>
         <div class="hero-stage">
+          <div class="hero-ring" aria-hidden="true"></div>
           <h1 class="hero-name" id="hero-name">
             <span class="hero-name-line">AHMED</span>
             <span class="hero-name-line">RAKIB<span class="hero-dot">.</span></span>
@@ -63,6 +64,14 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">Explore My Work</a>
           <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+        <div class="theme-switch" aria-label="Choose a colour theme">
+          <span>Colour</span>
+          <button type="button" class="theme-dot active" data-accent="#ff5c28" style="background:#ff5c28" aria-label="Orange theme"></button>
+          <button type="button" class="theme-dot" data-accent="#a3e635" style="background:#a3e635" aria-label="Lime theme"></button>
+          <button type="button" class="theme-dot" data-accent="#38bdf8" style="background:#38bdf8" aria-label="Blue theme"></button>
+          <button type="button" class="theme-dot" data-accent="#f472b6" style="background:#f472b6" aria-label="Pink theme"></button>
+          <button type="button" class="theme-dot" data-accent="#f5c518" style="background:#f5c518" aria-label="Yellow theme"></button>
         </div>
         <ul class="hero-socials" aria-label="Social media links">
           <li><a href="https://www.facebook.com/ahmedraakib" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a></li>
@@ -415,6 +424,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

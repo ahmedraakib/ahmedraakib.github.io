@@ -76,4 +76,48 @@
       window.location.href = mailto;
     });
   }
+
+  // ---- 3D showcase: hero tilt + parallax, card tilt, colourway switch ----
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reducedMotion) {
+    var stage = document.querySelector(".hero-stage");
+    var photo = document.querySelector(".hero-photo");
+    var heroName = document.querySelector(".hero-name");
+    if (stage && photo) {
+      stage.addEventListener("mousemove", function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        photo.style.setProperty("--ry", (x * 22).toFixed(2) + "deg");
+        photo.style.setProperty("--rx", (-y * 16).toFixed(2) + "deg");
+        if (heroName) {
+          heroName.style.transform = "translate(" + (-x * 26).toFixed(1) + "px," + (-y * 14).toFixed(1) + "px)";
+        }
+      });
+      stage.addEventListener("mouseleave", function () {
+        photo.style.setProperty("--ry", "0deg");
+        photo.style.setProperty("--rx", "0deg");
+        if (heroName) heroName.style.transform = "";
+      });
+    }
+    document.querySelectorAll(".edu-card, .skill-card, .project-card").forEach(function (card) {
+      card.classList.add("tilt");
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(800px) rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+  // Colourway switch: recolour the whole site accent, like switching the shoe
+  document.querySelectorAll(".theme-dot").forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      document.documentElement.style.setProperty("--accent", dot.getAttribute("data-accent"));
+      document.querySelectorAll(".theme-dot").forEach(function (d) { d.classList.remove("active"); });
+      dot.classList.add("active");
+    });
+  });
 })();

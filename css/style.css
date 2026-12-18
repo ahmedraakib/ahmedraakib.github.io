@@ -188,10 +188,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   overflow: visible;
   border: 1px solid var(--border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  transform: rotate(2.5deg);
+  transform: perspective(900px) rotate(2.5deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition: transform 0.3s ease;
 }
-.hero-photo:hover { transform: rotate(0deg) scale(1.02); }
+.hero-photo:hover { transform: perspective(900px) rotate(0deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02); }
 .hero-photo img {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -633,9 +633,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     top: 50%;
     width: 300px;
     margin: 0;
-    transform: translate(-50%, -50%) rotate(3deg);
+    transform: translate(-50%, -50%) perspective(1000px) rotate(3deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   }
-  .hero-photo:hover { transform: translate(-50%, -50%) rotate(0deg) scale(1.02); }
+  .hero-photo:hover { transform: translate(-50%, -50%) perspective(1000px) rotate(0deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02); }
   .nav-talk { display: inline-block; padding: 0.55rem 1.15rem; }
   .section { padding: 6rem 0; }
   .about-grid { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
@@ -653,3 +653,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- 3D showcase layer (floating hero, ring, colourways) ---------- */
+.hero-stage { perspective: 1200px; }
+.hero-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(560px, 92vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 62%);
+  animation: ring-spin 40s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes ring-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.hero-photo { transform-style: preserve-3d; will-change: transform; }
+.hero-photo::before {
+  content: "";
+  position: absolute; inset: 8% -6% -4%;
+  background: var(--accent);
+  filter: blur(55px);
+  opacity: 0.35;
+  z-index: -1;
+  border-radius: 50%;
+  transition: background 0.6s ease;
+}
+.hero-name { will-change: transform; transition: transform 0.25s ease-out; }
+.theme-switch { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+.theme-switch span { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.theme-dot {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid rgba(245,241,236,0.35);
+  cursor: pointer; padding: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.theme-dot:hover { transform: scale(1.18); }
+.theme-dot.active { border-color: #f5f1ec; transform: scale(1.15); }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+body, .btn-primary, .hero-dot, .logo-dot, .section-kicker { transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease; }
+@media (prefers-reduced-motion: reduce) { .hero-ring { animation: none; } }
