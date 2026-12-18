@@ -542,20 +542,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.15rem;
     background: transparent;
     border: 0;
     padding: 0;
+    font-size: 0.94rem;
+    white-space: nowrap;
   }
   .site-nav a { padding: 0; border-bottom: 0; }
-  .hero { padding: 4rem 0 4.5rem; }
-  .hero-stage { min-height: 35rem; justify-content: center; }
-  .hero-name { font-size: clamp(5rem, 11vw, 8.5rem); }
+  /* "Contact" and "Let's Talk" go to the same place; keep one on desktop
+     so the nav never overflows the container. */
+  .site-nav .nav-cta { display: none; }
+  .hero { padding: 2.75rem 0 3.5rem; }
+  .hero-stage { min-height: 30rem; justify-content: center; }
+  /* Giant name spans the container — AHMED left, RAKIB. right — so the
+     centred photo card overlaps it instead of hiding it completely. */
+  .hero-name { font-size: clamp(6.5rem, 16.5vw, 12.5rem); width: 100%; }
+  .hero-name-line:first-child { text-align: left; }
+  .hero-name-line:last-child { text-align: right; }
+  .hero-tagline { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
   .hero-photo {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 340px;
+    width: 300px;
     margin: 0;
     transform: translate(-50%, -50%) rotate(3deg);
   }
