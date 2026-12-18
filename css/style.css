@@ -82,6 +82,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   text-transform: uppercase;
 }
 .logo-dot { color: var(--accent); }
+.logo-sub { font-family: var(--font-body); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.28em; color: var(--muted); margin-left: 0.55rem; vertical-align: 0.18em; }
 
 .site-nav {
   display: none;
@@ -555,12 +556,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .site-nav .nav-cta { display: none; }
   .hero { padding: 2.75rem 0 3.5rem; }
   .hero-stage { min-height: 30rem; justify-content: center; }
-  /* Giant name spans the container — AHMED left, RAKIB. right — so the
-     centred photo card overlaps it instead of hiding it completely. */
-  .hero-name { font-size: clamp(6.5rem, 16.5vw, 12.5rem); width: 100%; }
-  .hero-name-line:first-child { text-align: left; }
-  .hero-name-line:last-child { text-align: right; }
+  /* Reference look: giant centred name, photo card overlapping the middle.
+     AHMED sits behind the photo, RAKIB. crosses in front of it. */
+  .hero-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(5.5rem, 11.5vw, 10rem);
+    letter-spacing: -0.02em;
+    width: 100%;
+    z-index: auto;
+  }
+  .hero-name-line { position: relative; text-align: center; }
+  .hero-name-line:first-child { z-index: 1; }
+  .hero-name-line:last-child { z-index: 3; }
   .hero-tagline { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+  .nav-talk { background: #f5f1ec; color: #141110; }
+  .nav-talk:hover { background: #ffffff; }
   .hero-photo {
     position: absolute;
     left: 50%;
