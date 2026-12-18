@@ -418,7 +418,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .edu-dates strong { color: var(--accent); }
 
 /* Education cards: giant outline watermark + glow, no photos */
-.edu-card-ugv, .edu-card-babuganj {
+.edu-card-ugv, .edu-card-babuganj, .edu-card-ssc {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -439,7 +439,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     radial-gradient(300px 200px at -10% 110%, rgba(255,92,40,0.16), transparent 65%),
     var(--surface);
 }
-.edu-card-ugv::before, .edu-card-babuganj::before {
+.edu-card-ugv::before, .edu-card-babuganj::before, .edu-card-ssc::before {
   position: absolute;
   top: -0.18em;
   right: 0.05em;
@@ -455,11 +455,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .edu-card-ugv::before { content: "BSc"; }
 .edu-card-babuganj::before { content: "HSC"; }
-.edu-card-ugv:hover::before, .edu-card-babuganj:hover::before {
+.edu-card-ssc::before { content: "SSC"; }
+.edu-card-ssc {
+  background:
+    radial-gradient(380px 220px at 90% -10%, rgba(56,189,248,0.20), transparent 65%),
+    radial-gradient(300px 200px at -10% 110%, rgba(245,197,24,0.14), transparent 65%),
+    var(--surface);
+}
+.edu-card-ugv:hover::before, .edu-card-babuganj:hover::before, .edu-card-ssc:hover::before {
   transform: translateY(6px) scale(1.04);
   -webkit-text-stroke-color: rgba(255,92,40,0.55);
 }
-.edu-card-ugv::after, .edu-card-babuganj::after {
+.edu-card-ugv::after, .edu-card-babuganj::after, .edu-card-ssc::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -469,7 +476,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: transform 0.9s ease;
   pointer-events: none;
 }
-.edu-card-ugv:hover::after, .edu-card-babuganj:hover::after { transform: translateX(120%); }
+.edu-card-ugv:hover::after, .edu-card-babuganj:hover::after, .edu-card-ssc:hover::after { transform: translateX(120%); }
 
 
 /* ---------- Skills ---------- */
@@ -640,7 +647,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .section { padding: 6rem 0; }
   .about-grid { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
   .about-tags { grid-column: 1 / -1; }
-  .edu-grid { grid-template-columns: 1.4fr 1fr; }
+  .edu-grid { grid-template-columns: 1.3fr 1fr 1fr; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .project-list { grid-template-columns: 1fr 1fr; }
   .project-card:first-child { grid-column: 1 / -1; }
