@@ -411,7 +411,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .edu-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-.edu-icon { font-size: 2rem; margin: 0 0 0.75rem; }
+.edu-icon {
+  font-size: 2.7rem;
+  margin: 0 0 0.9rem;
+  display: inline-block;
+  transform: translateZ(45px) rotateX(14deg) rotateY(-16deg);
+  transform-style: preserve-3d;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.35), 4px 4px 0 rgba(0,0,0,0.28), 6px 6px 0 rgba(0,0,0,0.20), 8px 8px 0 rgba(0,0,0,0.14);
+  filter: drop-shadow(0 16px 14px rgba(0,0,0,0.55));
+  animation: icon-float 3.6s ease-in-out infinite alternate;
+}
+@keyframes icon-float {
+  from { transform: translateZ(45px) rotateX(14deg) rotateY(-16deg) translateY(0); }
+  to { transform: translateZ(45px) rotateX(8deg) rotateY(-8deg) translateY(-9px); }
+}
+@media (prefers-reduced-motion: reduce) { .edu-icon { animation: none; } }
 .edu-card h3 { font-family: var(--font-heading); font-size: 1.2rem; margin: 0 0 0.4rem; }
 .edu-org { color: var(--muted); margin: 0 0 0.4rem; }
 .edu-dates { margin: 0; }
