@@ -834,3 +834,23 @@ body { transition:background-color .6s ease; }
 .lamp-bulb { bottom:-22px; width:34px; height:34px; z-index:2; }
 .lamp-pull { top:168px; }
 @media (max-width:640px){ .pull-cord-wrap{ top:56px; } .lamp-cord{ height:60px; } .lamp-pull{ top:122px; } }
+
+/* Arc floor lamp (reel style) */
+.arc-lamp-wrap { position:absolute; top:70px; left:2%; z-index:4; width:230px; pointer-events:none; }
+.arc-lamp { width:100%; height:auto; overflow:visible; filter:drop-shadow(0 0 42px color-mix(in srgb, var(--accent) 28%, transparent)); transition:filter .6s ease; }
+.lamp-dome { fill:#171a18; }
+.lamp-rim { fill:none; stroke:var(--accent); stroke-width:3; transition:stroke .6s ease; }
+.lamp-cone { fill:var(--accent); opacity:.16; transition:fill .6s ease, opacity .6s ease; }
+.lamp-pool { fill:var(--accent); opacity:.22; transition:fill .6s ease, opacity .6s ease; }
+.lamp-stem { stroke:#22261f; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.lamp-joint { fill:none; stroke:var(--accent); stroke-width:3; transition:stroke .6s ease; }
+.lamp-base { fill:#141613; }
+.lamp-collar { fill:none; stroke:var(--accent); stroke-width:2.5; transition:stroke .6s ease; }
+.arc-lamp-wrap #pull-cord { position:absolute; top:96px; right:8px; width:auto; pointer-events:auto; }
+.arc-lamp-wrap .cord-line { height:74px; width:2px; background:var(--accent); transition:height .18s ease, background .6s ease; }
+.arc-lamp-wrap #pull-cord.pulled .cord-line { height:126px; }
+.cord-ring { width:20px; height:20px; border:3px solid var(--accent); border-radius:50%; background:#0d0f0e; margin-top:-2px; transition:border-color .6s ease; }
+.arc-lamp-wrap .cord-label { margin-top:.5rem; font-family:Georgia,serif; text-transform:none; letter-spacing:.02em; font-size:.85rem; white-space:nowrap; }
+body.lamp-off .lamp-cone, body.lamp-off .lamp-pool { opacity:0; }
+body.lamp-off .arc-lamp { filter:none; }
+@media (max-width:900px){ .arc-lamp-wrap{ width:150px; top:64px; left:0; opacity:.95; } .arc-lamp-wrap #pull-cord{ top:58px; right:2px; } .arc-lamp-wrap .cord-line{ height:48px; } }

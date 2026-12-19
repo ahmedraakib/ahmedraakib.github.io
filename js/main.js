@@ -196,10 +196,18 @@
   // Pull-cord colour switcher: every pull cycles the theme colour
   var cord = document.getElementById("pull-cord");
   if (cord) {
-    var accents = ["#ff5c28", "#a3e635", "#38bdf8", "#f472b6", "#f5c518"];
+    var accents = ["#f5b921", "#17b8c4", "#f43f8e", "#22c55e", "#a8c8e8"];
     cord.addEventListener("click", function () {
       var current = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim().toLowerCase();
       var idx = accents.indexOf(current);
+      if (idx === accents.length - 1 && !document.body.classList.contains("lamp-off")) {
+        document.body.classList.add("lamp-off");
+        cord.classList.add("pulled", "swing");
+        setTimeout(function () { cord.classList.remove("pulled"); }, 200);
+        setTimeout(function () { cord.classList.remove("swing"); }, 950);
+        return;
+      }
+      document.body.classList.remove("lamp-off");
       var next = accents[(idx + 1) % accents.length];
       document.documentElement.style.setProperty("--accent", next);
       try { localStorage.setItem("accent", next); } catch (e) {}

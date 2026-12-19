@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
   <link rel="canonical" href="https://ahmedraakib.github.io/">
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
@@ -51,14 +51,21 @@
 
   <main id="top">
     <!-- Hero -->
-    <div class="pull-cord-wrap">
-          <button type="button" id="pull-cord" aria-label="Pull the lamp cord to change the colour theme">
-            <span class="lamp-mount" aria-hidden="true"></span>
-            <span class="lamp-cord" aria-hidden="true"></span>
-            <span class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></span>
-            <span class="lamp-glow" aria-hidden="true"></span>
-            <span class="lamp-pull" aria-hidden="true"><span class="cord-line"></span><span class="cord-handle"></span></span>
-            <span class="cord-label">Pull</span>
+    <div class="arc-lamp-wrap">
+          <svg class="arc-lamp" viewBox="0 0 260 420" role="img" aria-label="Arc floor lamp">
+            <ellipse class="lamp-pool" cx="105" cy="398" rx="88" ry="14"/>
+            <polygon class="lamp-cone" points="62,118 168,118 215,392 15,392"/>
+            <path class="lamp-stem" d="M105 128 L58 262 L105 392" fill="none"/>
+            <circle class="lamp-joint" cx="58" cy="262" r="7"/>
+            <ellipse class="lamp-base" cx="105" cy="396" rx="62" ry="12"/>
+            <ellipse class="lamp-collar" cx="105" cy="388" rx="16" ry="5"/>
+            <path class="lamp-dome" d="M38 118 A77 62 0 0 1 192 118 Z"/>
+            <ellipse class="lamp-rim" cx="115" cy="118" rx="77" ry="13"/>
+          </svg>
+          <button type="button" id="pull-cord" aria-label="Pull the cord to change the colour theme">
+            <span class="cord-line" aria-hidden="true"></span>
+            <span class="cord-ring" aria-hidden="true"></span>
+            <span class="cord-label">Pull the cord</span>
           </button>
         </div>
     <section class="hero" aria-labelledby="hero-name">
@@ -550,6 +557,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
