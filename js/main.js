@@ -153,4 +153,36 @@
       glow.style.top = e.clientY + "px";
     }, { passive: true });
   }
+
+  // Project filters
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll(".project-card").forEach(function (card) {
+        card.style.display = (f === "all" || card.getAttribute("data-status") === f) ? "" : "none";
+      });
+    });
+  });
+  // Contact form validation + spam honeypot
+  var form = document.getElementById("contact-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      var status = document.getElementById("form-status");
+      var hp = document.getElementById("cf-website");
+      if (hp && hp.value) { e.preventDefault(); return; }
+      var email = document.getElementById("cf-email").value.trim();
+      var msg = document.getElementById("cf-message").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 10) {
+        e.preventDefault();
+        status.textContent = "Please enter a valid email and a message of at least 10 characters.";
+        status.className = "form-status err";
+        return;
+      }
+      status.textContent = "Opening your email app with the message ready to send...";
+      status.className = "form-status ok";
+    });
+  }
 })();
