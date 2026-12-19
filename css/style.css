@@ -798,3 +798,16 @@ body, .btn-primary, .hero-dot, .logo-dot, .section-kicker { transition: backgrou
 .achievement-counters { justify-content:flex-start; gap:1.4rem 3rem; }
 .achievement-counters li { align-items:flex-start; }
 .achievement-counters span { text-align:left; max-width:210px; }
+
+/* Pull-cord colour switcher */
+.pull-cord-wrap { position:absolute; top:0; right:6%; z-index:5; }
+.hero { position:relative; }
+#pull-cord { background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; padding:0; transform-origin:top center; }
+.cord-line { width:3px; height:110px; background:repeating-linear-gradient(180deg,#d8cfc4 0 6px,#a89c8c 6px 12px); border-radius:2px; transition:height .18s ease; }
+.cord-handle { width:22px; height:34px; border-radius:6px 6px 12px 12px; background:var(--accent); box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 -6px 10px rgba(0,0,0,.25); margin-top:-2px; }
+.cord-label { color:var(--muted); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; margin-top:.45rem; }
+#pull-cord.pulled .cord-line { height:150px; }
+#pull-cord.swing { animation:cord-swing .9s ease-in-out; }
+@keyframes cord-swing { 0%{transform:rotate(0)} 25%{transform:rotate(7deg)} 55%{transform:rotate(-5deg)} 80%{transform:rotate(2deg)} 100%{transform:rotate(0)} }
+body { transition:background-color .6s ease; }
+@media (max-width:640px){ .pull-cord-wrap{ right:4%; } .cord-line{ height:80px; } #pull-cord.pulled .cord-line{ height:115px; } }

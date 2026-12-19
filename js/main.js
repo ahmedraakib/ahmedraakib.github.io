@@ -192,4 +192,23 @@
         .catch(function () { status.textContent = "Could not send right now. Please email s.ahmedraakib@gmail.com directly."; status.className = "form-status err"; });
     });
   }
+
+  // Pull-cord colour switcher: every pull cycles the theme colour
+  var cord = document.getElementById("pull-cord");
+  if (cord) {
+    var accents = ["#ff5c28", "#a3e635", "#38bdf8", "#f472b6", "#f5c518"];
+    cord.addEventListener("click", function () {
+      var current = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim().toLowerCase();
+      var idx = accents.indexOf(current);
+      var next = accents[(idx + 1) % accents.length];
+      document.documentElement.style.setProperty("--accent", next);
+      try { localStorage.setItem("accent", next); } catch (e) {}
+      document.querySelectorAll(".theme-dot").forEach(function (d) {
+        d.classList.toggle("active", d.getAttribute("data-accent") === next);
+      });
+      cord.classList.add("pulled", "swing");
+      setTimeout(function () { cord.classList.remove("pulled"); }, 200);
+      setTimeout(function () { cord.classList.remove("swing"); }, 950);
+    });
+  }
 })();
