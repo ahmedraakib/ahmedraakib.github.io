@@ -811,3 +811,17 @@ body, .btn-primary, .hero-dot, .logo-dot, .section-kicker { transition: backgrou
 @keyframes cord-swing { 0%{transform:rotate(0)} 25%{transform:rotate(7deg)} 55%{transform:rotate(-5deg)} 80%{transform:rotate(2deg)} 100%{transform:rotate(0)} }
 body { transition:background-color .6s ease; }
 @media (max-width:640px){ .pull-cord-wrap{ right:4%; } .cord-line{ height:80px; } #pull-cord.pulled .cord-line{ height:115px; } }
+
+/* Hanging lamp */
+.pull-cord-wrap { right:5%; }
+#pull-cord { position:relative; width:120px; }
+.lamp-mount { width:34px; height:10px; background:#2a241f; border-radius:0 0 8px 8px; border:1px solid var(--line); }
+.lamp-cord { width:3px; height:64px; background:repeating-linear-gradient(180deg,#d8cfc4 0 6px,#a89c8c 6px 12px); }
+.lamp-shade { position:relative; width:104px; height:58px; background:linear-gradient(180deg,#3a332c, #211c17); clip-path:polygon(32% 0,68% 0,100% 100%,0 100%); border-bottom:3px solid var(--accent); transition:border-color .5s ease; }
+.lamp-bulb { position:absolute; left:50%; bottom:-13px; transform:translateX(-50%); width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #fff8e6, var(--accent) 70%); box-shadow:0 0 26px 8px color-mix(in srgb, var(--accent) 65%, transparent); transition:background .5s ease, box-shadow .5s ease; }
+.lamp-glow { width:170px; height:120px; margin-top:-6px; background:radial-gradient(ellipse at top, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%); pointer-events:none; transition:background .5s ease; }
+.lamp-pull { position:absolute; top:118px; right:6px; display:flex; flex-direction:column; align-items:center; }
+.lamp-pull .cord-line { height:52px; }
+#pull-cord.pulled .lamp-pull .cord-line { height:78px; }
+.cord-label { margin-top:-58px; }
+@media (max-width:640px){ #pull-cord{ width:92px; } .lamp-shade{ width:84px; height:48px; } .lamp-cord{ height:44px; } .lamp-pull{ top:92px; } }
