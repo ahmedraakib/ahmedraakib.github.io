@@ -825,3 +825,12 @@ body { transition:background-color .6s ease; }
 #pull-cord.pulled .lamp-pull .cord-line { height:78px; }
 .cord-label { margin-top:-58px; }
 @media (max-width:640px){ #pull-cord{ width:92px; } .lamp-shade{ width:84px; height:48px; } .lamp-cord{ height:44px; } .lamp-pull{ top:92px; } }
+
+/* Lamp refinement: visible mount, longer cord, bulb below shade */
+.pull-cord-wrap { top:64px; }
+.lamp-mount { width:44px; height:14px; background:linear-gradient(180deg,#4a4036,#241e18); border-radius:4px 4px 10px 10px; }
+.lamp-cord { height:92px; }
+.lamp-shade { overflow:visible; }
+.lamp-bulb { bottom:-22px; width:34px; height:34px; z-index:2; }
+.lamp-pull { top:168px; }
+@media (max-width:640px){ .pull-cord-wrap{ top:56px; } .lamp-cord{ height:60px; } .lamp-pull{ top:122px; } }
