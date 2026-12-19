@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
   <link rel="canonical" href="https://ahmedraakib.github.io/">
   <meta name="robots" content="index, follow">
   <script type="application/ld+json">
@@ -53,6 +53,14 @@
     <!-- Hero -->
     <div class="arc-lamp-wrap">
           <svg class="arc-lamp" viewBox="0 0 260 420" role="img" aria-label="Arc floor lamp">
+            <defs>
+              <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="cone-stop-top"/><stop offset="1" class="cone-stop-bottom"/>
+              </linearGradient>
+              <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3d443e"/><stop offset="1" stop-color="#141714"/>
+              </linearGradient>
+            </defs>
             <ellipse class="lamp-pool" cx="105" cy="398" rx="88" ry="14"/>
             <polygon class="lamp-cone" points="62,118 168,118 215,392 15,392"/>
             <path class="lamp-stem" d="M105 128 L58 262 L105 392" fill="none"/>
@@ -60,7 +68,7 @@
             <ellipse class="lamp-base" cx="105" cy="396" rx="62" ry="12"/>
             <ellipse class="lamp-collar" cx="105" cy="388" rx="16" ry="5"/>
             <path class="lamp-dome" d="M38 118 A77 62 0 0 1 192 118 Z"/>
-            <ellipse class="lamp-rim" cx="115" cy="118" rx="77" ry="13"/>
+            <ellipse class="lamp-under" cx="115" cy="118" rx="74" ry="12"/><ellipse class="lamp-rim" cx="115" cy="118" rx="77" ry="13"/>
           </svg>
           <button type="button" id="pull-cord" aria-label="Pull the cord to change the colour theme">
             <span class="cord-line" aria-hidden="true"></span>

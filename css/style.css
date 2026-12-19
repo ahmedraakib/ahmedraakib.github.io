@@ -854,3 +854,14 @@ body { transition:background-color .6s ease; }
 body.lamp-off .lamp-cone, body.lamp-off .lamp-pool { opacity:0; }
 body.lamp-off .arc-lamp { filter:none; }
 @media (max-width:900px){ .arc-lamp-wrap{ width:150px; top:64px; left:0; opacity:.95; } .arc-lamp-wrap #pull-cord{ top:58px; right:2px; } .arc-lamp-wrap .cord-line{ height:48px; } }
+
+/* Lamp polish */
+.arc-lamp-wrap { width:280px; top:84px; }
+.lamp-dome { fill:url(#domeGrad); stroke:rgba(255,255,255,.14); stroke-width:1; }
+.lamp-under { fill:var(--accent); opacity:.85; transition:fill .6s ease; }
+.lamp-cone { fill:url(#coneGrad); opacity:1; }
+.cone-stop-top { stop-color:var(--accent); stop-opacity:.42; transition:stop-color .6s ease; }
+.cone-stop-bottom { stop-color:var(--accent); stop-opacity:.05; transition:stop-color .6s ease; }
+body.lamp-off .lamp-under { opacity:.12; }
+.arc-lamp-wrap #pull-cord { top:104px; right:26px; }
+@media (max-width:900px){ .arc-lamp-wrap{ width:175px; } .arc-lamp-wrap #pull-cord{ top:62px; right:14px; } }
