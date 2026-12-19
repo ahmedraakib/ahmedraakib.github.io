@@ -181,8 +181,15 @@
         status.className = "form-status err";
         return;
       }
-      status.textContent = "Opening your email app with the message ready to send...";
-      status.className = "form-status ok";
+      e.preventDefault();
+      status.textContent = "Sending...";
+      status.className = "form-status";
+      fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: document.getElementById("cf-name").value, email: email,
+          subject: document.getElementById("cf-subject").value, message: msg }) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function () { status.textContent = "Message sent successfully. I will reply soon."; status.className = "form-status ok"; form.reset(); })
+        .catch(function () { status.textContent = "Could not send right now. Please email s.ahmedraakib@gmail.com directly."; status.className = "form-status err"; });
     });
   }
 })();

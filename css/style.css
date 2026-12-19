@@ -783,11 +783,18 @@ body, .btn-primary, .hero-dot, .logo-dot, .section-kicker { transition: backgrou
 .service-card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:1.6rem; }
 .service-card h3 { margin-top:0; }
 .service-card p { color:var(--muted); }
-.timeline { list-style:none; padding:0; margin:2.6rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.2rem; }
-.timeline li { border-top:2px solid var(--accent); padding-top:.8rem; display:flex; flex-direction:column; gap:.35rem; }
-.timeline strong { font-family:var(--font-display); font-size:1.4rem; }
-.timeline span { color:var(--muted); font-size:.93rem; }
+.career-timeline { list-style:none; padding:0; margin:2.6rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.2rem; }
+.career-timeline li { border-top:2px solid var(--accent); padding-top:.8rem; display:flex; flex-direction:column; gap:.35rem; }
+.career-timeline strong { font-family:var(--font-display); font-size:1.4rem; }
+.career-timeline span { color:var(--muted); font-size:.93rem; }
 .hp-field { position:absolute; left:-9999px; opacity:0; height:0; overflow:hidden; }
 .form-status { min-height:1.4em; font-weight:600; }
 .form-status.ok { color:#4ade80; } .form-status.err { color:#f87171; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+.project-contrib { color:var(--muted); font-size:.95rem; }
+.case-study { margin:.8rem 0; border:1px solid var(--line); border-radius:14px; padding:.8rem 1rem; }
+.case-study summary { cursor:pointer; font-weight:600; color:var(--accent); }
+.achievement-counters { justify-content:flex-start; gap:1.4rem 3rem; }
+.achievement-counters li { align-items:flex-start; }
+.achievement-counters span { text-align:left; max-width:210px; }
