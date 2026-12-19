@@ -732,3 +732,34 @@ body, .btn-primary, .hero-dot, .logo-dot, .section-kicker { transition: backgrou
   to { transform: translateZ(45px) translateY(-9px) rotate(1.5deg); }
 }
 @media (prefers-reduced-motion: reduce) { .edu-icon-img { animation: none; } }
+
+/* Scroll progress + cursor glow + section watermarks + project images */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--accent); z-index: 100;
+  box-shadow: 0 0 12px var(--accent);
+}
+#cursor-glow {
+  position: fixed; width: 420px; height: 420px; border-radius: 50%;
+  pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 65%);
+  transform: translate(-50%, -50%);
+  left: -500px; top: -500px;
+}
+.section { position: relative; overflow: hidden; }
+.section[data-watermark]::before {
+  content: attr(data-watermark);
+  position: absolute; top: 0.4rem; right: -0.05em;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  line-height: 1; letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245,241,236,0.10);
+  pointer-events: none;
+}
+.project-img {
+  width: 150px; height: 150px; object-fit: cover;
+  border-radius: 20px; mix-blend-mode: screen;
+  margin-bottom: 0.9rem;
+  filter: drop-shadow(0 16px 16px rgba(0,0,0,0.55));
+}

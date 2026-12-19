@@ -134,4 +134,23 @@
       dot.classList.add("active");
     });
   });
+
+  // Scroll progress bar
+  var progress = document.getElementById("scroll-progress");
+  if (progress) {
+    var onScroll = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  // Cursor glow (desktop only)
+  var glow = document.getElementById("cursor-glow");
+  if (glow && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("mousemove", function (e) {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    }, { passive: true });
+  }
 })();
