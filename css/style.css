@@ -662,15 +662,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
     flex: none;
   }
-  .site-nav .nav-talk:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--accent-soft); }
+  .site-nav .nav-talk:focus-visible { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
   .site-nav .nav-talk:hover {
-    background: var(--accent-soft);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
     color: var(--text);
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 26px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent), 0 10px 26px rgba(0, 0, 0, 0.35);
   }
   .hero-photo {
     position: absolute;
