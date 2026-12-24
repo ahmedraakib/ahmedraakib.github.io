@@ -679,7 +679,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     transform: translate(-50%, -50%) perspective(1000px) rotate(3deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   }
   .hero-photo:hover { transform: translate(-50%, -50%) perspective(1000px) rotate(0deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02); }
-  .nav-talk { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 1.2rem; }
+  .site-nav .nav-talk { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 1.2rem; }
   .section { padding: 6rem 0; }
   .about-grid { grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
   .about-tags { grid-column: 1 / -1; }
